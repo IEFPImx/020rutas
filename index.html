@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las tres rutas · Diplomado 020-26</title>
+<style>
+:root{
+  --azul1:#0F2A55; --azul2:#1F4E79; --azul3:#2E75B6;
+  --crema:#FFF3C4; --auto:#EAEFF5; --alterna:#F2F4F8;
+  --verde:#EAF2EC; --verdet:#1D6F5C;
+  --ambar:#FDF1E3; --ambart:#8A6100;
+  --rojo:#FBEDED; --rojot:#B02A2A;
+  --linea:#D8DEE7; --tinta:#12181F; --gris:#5B6675;
+  --papel:#FFFFFF; --fondo:#EEF1F5;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+  font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55}
+.mono{font-family:Consolas,Menlo,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+
+header{background:var(--azul1);color:#fff;padding:0 0 2px}
+.hd{max-width:1080px;margin:0 auto;padding:26px 20px 30px}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#9FB6D4;margin:0 0 14px}
+h1{margin:0;font-size:clamp(30px,5.4vw,50px);line-height:1.02;letter-spacing:-.022em;font-weight:700}
+h1 em{font-style:normal;color:#7FA8D8}
+.sub{margin:14px 0 0;max-width:62ch;color:#C9D6E8;font-size:15.5px}
+.cifras{display:flex;flex-wrap:wrap;gap:26px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16)}
+.cifra b{display:block;font-size:23px;letter-spacing:-.02em}
+.cifra span{font-size:11.5px;color:#9FB6D4;letter-spacing:.05em}
+
+.tabs{background:var(--azul1);padding:0 20px}
+.tabs-in{max-width:1080px;margin:0 auto;display:flex;gap:3px;align-items:flex-end;overflow-x:auto;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:1px solid var(--linea);border-bottom:none;background:#D9E2EC;color:var(--azul2);
+  font:inherit;font-size:13px;font-weight:700;padding:9px 16px 8px;border-radius:5px 5px 0 0;cursor:pointer;
+  white-space:nowrap;position:relative;top:1px;transition:background .12s}
+.tab:hover{background:#E6EDF4}
+.tab[aria-selected="true"]{background:var(--papel);color:var(--azul1);padding-bottom:10px}
+.tab .cod{font-family:Consolas,monospace;color:var(--azul3);margin-right:7px}
+.tab:focus-visible{outline:2px solid #7FA8D8;outline-offset:2px}
+
+.hoja{background:var(--papel);border:1px solid var(--linea);border-top:none;padding:34px 30px 40px}
+h2{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--azul2);margin:44px 0 16px;
+  padding-bottom:8px;border-bottom:2px solid var(--azul2)}
+h2:first-of-type{margin-top:0}
+h3{font-size:17px;margin:26px 0 8px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:74ch}
+.lead{font-size:18px;line-height:1.5;max-width:66ch}
+.gris{color:var(--gris)}
+
+.id{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;background:var(--linea);
+  border:1px solid var(--linea);margin:20px 0 8px}
+.id div{background:var(--papel);padding:14px 16px}
+.id dt{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--gris);margin-bottom:5px}
+.id dd{margin:0;font-size:15px;font-weight:700;line-height:1.35}
+.id dd small{display:block;font-weight:400;font-size:13px;color:var(--gris);margin-top:3px}
+
+.caja{border-left:5px solid;padding:13px 17px;margin:18px 0;font-size:14.5px}
+.caja b{display:block;margin-bottom:4px}
+.caja p{margin:0;max-width:none}
+.c-azul{background:#EAF1F8;border-color:var(--azul3)}
+.c-oro{background:#FDF6E7;border-color:#C9A227}
+.c-ambar{background:var(--ambar);border-color:#D98E2B}
+.c-verde{background:var(--verde);border-color:#3E9E7E}
+
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--azul2);color:#fff;text-align:left;padding:9px 12px;font-size:12px;letter-spacing:.05em;
+  text-transform:uppercase;font-weight:700}
+td{padding:9px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--alterna)}
+td.cod,th.cod{font-family:Consolas,monospace;font-size:12.5px;color:var(--azul2);white-space:nowrap}
+
+.paso{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--linea)}
+.paso:last-of-type{border-bottom:none}
+.paso .n{font-family:Consolas,monospace;font-size:19px;color:var(--azul3);font-weight:700;line-height:1.2}
+.paso h4{margin:0 0 4px;font-size:15.5px}
+.paso p{margin:0;font-size:14px}
+.paso .arch{display:inline-block;font-family:Consolas,monospace;font-size:12px;background:var(--auto);
+  border:1px solid var(--linea);border-radius:3px;padding:2px 7px;margin-top:7px;color:var(--azul2)}
+
+.bif{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.bif>div{border:1px solid var(--linea);border-top:4px solid var(--azul3);padding:14px 16px;background:var(--alterna)}
+.bif h4{margin:0 0 6px;font-size:15px}
+.bif p{font-size:13.5px;margin:0 0 8px}
+.bif ul{margin:0;padding-left:17px;font-size:13.5px}
+.bif li{margin-bottom:3px}
+
+.tablero{border:1px solid var(--linea);margin:18px 0}
+.tablero-hd{background:var(--azul1);color:#fff;padding:11px 16px;display:flex;justify-content:space-between;
+  align-items:center;gap:14px;flex-wrap:wrap}
+.tablero-hd span{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#9FB6D4}
+.estado{font-family:Consolas,monospace;font-weight:700;font-size:15px;padding:5px 13px;border-radius:3px;
+  transition:background .18s,color .18s}
+.e-sin{background:#3A4A63;color:#C9D6E8}
+.e-proceso{background:var(--ambar);color:var(--ambart)}
+.e-incompleta{background:var(--rojo);color:var(--rojot)}
+.e-completa{background:var(--verde);color:var(--verdet)}
+.crit{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 16px;
+  border-bottom:1px solid var(--linea);font-size:14px}
+.crit:last-child{border-bottom:none}
+.crit:nth-child(even){background:var(--alterna)}
+.crit label{cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.crit input{margin:3px 0 0;accent-color:var(--azul2);width:16px;height:16px;flex:none}
+.crit .via{font-family:Consolas,monospace;font-size:11px;color:var(--azul3);border:1px solid var(--linea);
+  border-radius:3px;padding:1px 5px;margin-left:6px}
+.marca{font-family:Consolas,monospace;font-size:11.5px;padding:3px 9px;border-radius:3px;white-space:nowrap}
+.m-si{background:var(--verde);color:var(--verdet)}
+.m-no{background:var(--auto);color:var(--gris)}
+.tablero-pie{padding:11px 16px;background:var(--alterna);font-size:13px;color:var(--gris);border-top:1px solid var(--linea)}
+
+.leyenda{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.celda{font-size:12.5px;padding:5px 11px;border:1px solid var(--linea);border-radius:3px}
+.l-crema{background:var(--crema)} .l-auto{background:var(--auto)}
+.l-verde{background:var(--verde);color:var(--verdet)} .l-ambar{background:var(--ambar);color:var(--ambart)}
+.l-rojo{background:var(--rojo);color:var(--rojot)}
+
+footer{max-width:1080px;margin:0 auto;padding:26px 20px 0;color:var(--gris);font-size:13px}
+@media(max-width:720px){
+  .hoja{padding:26px 18px 32px}
+  .bif{grid-template-columns:1fr}
+  .paso{grid-template-columns:28px 1fr;gap:10px}
+  table{font-size:13px} th,td{padding:8px 9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <p class="eyebrow">IEFPI · Grupo Avance · Diplomado 020-26</p>
+    <h1>Tres rutas.<br>El mismo método,<br><em>distinto material de trabajo.</em></h1>
+    <p class="sub">Las tres validan las mismas siete competencias, con la misma profundidad estadística
+      y la misma certificación. Lo que cambia es sobre qué instrumento practicas y de dónde salen tus datos.</p>
+    <div class="cifras">
+      <div class="cifra"><b>3</b><span>rutas</span></div>
+      <div class="cifra"><b>7</b><span>competencias</span></div>
+      <div class="cifra"><b>1</b><span>manual por ruta</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Elige una ruta">
+  <div class="tabs-in" role="tablist">
+    <button class="tab" role="tab" aria-selected="true"  aria-controls="p-a"  id="t-a"><span class="cod">A</span>Instrumento propio</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p-bt" id="t-bt"><span class="cod">B·T</span>Ejecución típica</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p-bm" id="t-bm"><span class="cod">B·M</span>Ejecución máxima</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p-co" id="t-co"><span class="cod">=</span>Lo común</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ RUTA A ============ -->
+<section class="hoja" role="tabpanel" id="p-a" aria-labelledby="t-a">
+  <p class="lead">Trabajas sobre <b>tu propio instrumento y tu propia población.</b> Terminas con algo tuyo,
+    no con la comprensión de cómo se haría. A cambio, nadie puede decirte si tu resultado es «el correcto»:
+    se evalúa el procedimiento y tu capacidad de explicarlo.</p>
+
+  <dl class="id">
+    <div><dt>Qué construyes</dt><dd>Tu instrumento<small>Escala o examen, según tu vía</small></dd></div>
+    <div><dt>De dónde salen los datos</dt><dd>Los produces tú<small>Aplicas a tu población real</small></dd></div>
+    <div><dt>La decisión del primer reto</dt><dd>Tu vía<small>La tomas tú, con un árbol de cuatro preguntas</small></dd></div>
+    <div><dt>Cómo entregas</dt><dd>Por correo<small>instrumentos@grupo-avance.com.mx</small></dd></div>
+  </dl>
+
+  <div class="caja c-ambar"><b>La cuenta que decide si esta ruta es viable</b>
+    <p>El tamaño de muestra no lo eliges tú: lo decide el número de ítems. Tres dimensiones piden nueve ítems,
+      y nueve ítems piden 54 casos según COSMIN, que exige cinco veces el número de ítems cuando superas los cien
+      casos y seis veces cuando te quedas por debajo. Tu Ficha del Proyecto lo calcula sola.
+      Si no sale, la Ruta B no es un premio de consolación: es la decisión correcta.</p></div>
+
+  <div class="caja c-azul"><b>Y tres momentos que necesitan personas</b>
+    <p>Esta ruta pide, en algún punto, cinco personas que revisen tu instrumento como jueces, un grupo pequeño
+      para el pilotaje y tu muestra completa para la aplicación final. Conseguir jueces es rápido.
+      <b>Conseguir una autorización institucional puede no serlo</b>, así que averigua cuánto tarda antes de decidir.</p></div>
+
+  <h2>Sesión 0 · la semana de preparación</h2>
+  <div class="paso"><div class="n">01</div><div>
+    <h4>Lee tu Manual del Alumno completo</h4>
+    <p>Está todo en un solo documento: el programa, tu proyecto, los cinco fundamentos, las herramientas,
+      la Unidad 1 entera y el glosario. Al final de la Parte 3 hay un autodiagnóstico de diez enunciados.</p>
+    <span class="arch">RutaA_Manual_del_Alumno.docx</span></div></div>
+  <div class="paso"><div class="n">02</div><div>
+    <h4>Llena y envía tu Ficha del Proyecto</h4>
+    <p>Qué quieres medir, a cuántas personas llegarás de verdad y si tienes la autorización resuelta.
+      El archivo calcula solo si tu muestra alcanza y si tu calendario encaja, y te devuelve un dictamen
+      de viabilidad. Es la ficha que decide si tu ruta es realista.</p>
+    <span class="arch">RutaA_Ficha_del_Proyecto.xlsx</span></div></div>
+  <div class="paso"><div class="n">03</div><div>
+    <h4>Instala Jamovi y comprueba que abre</h4>
+    <p>Hazlo desde ahora, aunque el primer reto no lo pida todavía. Si tu equipo es institucional y no tienes permisos
+      de administrador, resolverlo lleva tiempo: es la incidencia técnica más frecuente del programa.</p></div></div>
+  <div class="caja c-verde"><b>Qué llevas a la primera sesión</b>
+    <p>Tu problema de medición redactado en tres líneas y una primera intuición sobre el tipo de prueba que
+      necesitas. No hace falta que esté resuelto ni que sea correcto: hace falta que esté escrito.</p></div>
+
+  <h2>Semana 1 · el primer reto</h2>
+  <div class="paso"><div class="n">04</div><div>
+    <h4>Lee la Parte 6 de tu Manual</h4>
+    <p>La Unidad 1: Teoría Clásica del Test, niveles de medición, la cadena del constructo al indicador,
+      los dos tipos de prueba y Claude como motor de operacionalización. Trae la rúbrica con la que se te calificará.</p></div></div>
+  <div class="paso"><div class="n">05</div><div>
+    <h4>Lee tus Instrucciones y resuelve los siete pasos</h4>
+    <p>Problema de medición · población · <b>árbol de decisión</b> · constructo o dominio · dimensiones o bloques ·
+      trazabilidad y bitácora · cierre.</p>
+    <span class="arch">RutaA_Reto01_Instrucciones.docx</span></div></div>
+  <div class="paso"><div class="n">06</div><div>
+    <h4>Llena tu Hoja de Trabajo · trece pestañas</h4>
+    <p>Común hasta el árbol de decisión. Después llenas <b>solo las dos pestañas de tu vía</b>; las de la otra
+      se quedan vacías y el Tablero no te las va a pedir.</p>
+    <span class="arch">RutaA_Reto01_Hoja_de_Trabajo.xlsx</span></div></div>
+  <div class="paso"><div class="n">07</div><div>
+    <h4>Envía cuando el Tablero marque COMPLETA</h4>
+    <p>Un solo archivo, en Excel, al correo institucional. No lo conviertas a PDF: perderías las verificaciones automáticas y el archivo dejaría de servirte como insumo editable.</p>
+    <span class="arch">020-26_Reto01_ApellidoNombre.xlsx</span></div></div>
+  <div class="paso"><div class="n">08</div><div>
+    <h4>Al cerrar el plazo recibes la Guía de Resolución</h4>
+    <p>Un caso resuelto por vía, con criterios de autoevaluación previos y los errores frecuentes.
+      <b>No es un solucionario:</b> sirve para comparar el nivel, no para copiar el contenido. Sus números no son los tuyos.</p>
+    <span class="arch">RutaA_Reto01_Guia_de_Resolucion.xlsx</span></div></div>
+
+  <h2>Aquí se bifurca tu recorrido</h2>
+  <p>El árbol te hace cuatro preguntas. La primera es la que decide: <b>¿existe una respuesta correcta a lo que
+    vas a preguntar?</b> Las otras tres confirman o alertan.</p>
+  <div class="bif">
+    <div><h4>Vía T · ejecución típica</h4>
+      <p class="gris">Construyes una escala.</p>
+      <ul><li>Defines un constructo latente desde una teoría</li>
+        <li>Lo descompones en dimensiones</li>
+        <li>Eliges entre Likert, Thurstone, Guttman, Osgood…</li>
+        <li>Digitalizas en LimeSurvey o Google Forms</li>
+        <li>Los índices que después se calculan son los propios de una escala</li></ul></div>
+    <div><h4>Vía M · ejecución máxima</h4>
+      <p class="gris">Construyes un examen.</p>
+      <ul><li>Tomas el dominio de un documento aprobado</li>
+        <li>Lo descompones en bloques de contenido y nivel cognitivo</li>
+        <li>Eliges entre opción múltiple, correspondencia, completamiento…</li>
+        <li>Digitalizas en OnlineExamMaker</li>
+        <li>Los índices que después se calculan incluyen, además, los propios de un examen</li></ul></div>
+  </div>
+  <div class="caja c-oro"><b>Si tus cuatro respuestas no coinciden</b>
+    <p>El archivo se queda con la primera y te pide explicar por qué las otras apuntaban a otro lado.
+      Esa discrepancia no es un fallo del árbol: suele significar que tu proyecto contiene dos instrumentos
+      y no uno. Vale la pena resolverlo ahora, mientras el instrumento todavía cabe en una página.</p></div>
+
+  <h2>Cómo se te califica</h2>
+  <table><thead><tr><th>Criterio</th><th class="cod" style="width:64px">Peso</th></tr></thead><tbody>
+    <tr><td>Problema de medición</td><td class="cod">15 %</td></tr>
+    <tr><td>Decisión de la vía</td><td class="cod">20 %</td></tr>
+    <tr><td>Fundamento del constructo o del dominio</td><td class="cod">25 %</td></tr>
+    <tr><td>Delimitación y estructura</td><td class="cod">25 %</td></tr>
+    <tr><td>Trazabilidad y supervisión de la IA</td><td class="cod">15 %</td></tr>
+  </tbody></table>
+  <p class="gris">Aquí no hay cuestionario autocalificable: cada reto lo revisa y califica una persona,
+    porque tu instrumento es tuyo y ninguna clave automática puede juzgarlo.</p>
+
+  <h2>Prueba el Tablero</h2>
+  <p>Es la pestaña que te dice qué falta. Marca lo que hayas llenado y mira cómo cambia el estado.
+    Verifica nueve criterios comunes más los cuatro de tu vía.</p>
+  <div class="tablero" data-tablero="a">
+    <div class="tablero-hd"><span>Estado de tu entrega</span><b class="estado e-sin">SIN EMPEZAR</b></div>
+    <div class="lista"></div>
+    <div class="tablero-pie">Que todo aparezca en verde no significa que tu trabajo sea bueno:
+      significa que es consistente. El criterio lo ponen tus justificaciones.</div>
+  </div>
+</section>
+
+<!-- ============ RUTA B TÍPICA ============ -->
+<section class="hoja" role="tabpanel" id="p-bt" aria-labelledby="t-bt" hidden>
+  <p class="lead">Trabajas sobre <b>el caso Hidrotec</b>, una empresa de mantenimiento industrial certificada
+    en ISO 9001 a la que una auditoría le señaló que su formulario de satisfacción no permite demostrar que la
+    medición sirve. El caso está resuelto de principio a fin, y algunos defectos están puestos a propósito.</p>
+
+  <dl class="id">
+    <div><dt>Qué construyes</dt><dd>Una escala<small>Satisfacción de clientes organizacionales</small></dd></div>
+    <div><dt>De dónde salen los datos</dt><dd>231 × 13<small>El formulario que la empresa usa hoy</small></dd></div>
+    <div><dt>La decisión del primer reto</dt><dd>Ya viene con el caso<small>Pero tienes que justificarla</small></dd></div>
+    <div><dt>El instrumento</dt><dd>40 ítems redactados<small>Vienen en tu Manual. No los inventas: los recorres</small></dd></div>
+  </dl>
+
+  <div class="caja c-azul"><b>Lo que el auditor NO dijo</b>
+    <p>No dijo que los clientes estuvieran insatisfechos, ni que el servicio fuera deficiente. Dijo que
+      <b>la medición no permite saberlo</b>. Esa distinción —entre el problema de la organización y el problema
+      de medición— es la primera cosa que el reto te pide separar por escrito.</p></div>
+
+  <h2>Sesión 0 · la semana de preparación</h2>
+  <div class="paso"><div class="n">01</div><div>
+    <h4>Lee tu Manual del Alumno completo</h4>
+    <p>Un solo documento con el caso entero, los tres documentos heredados, <b>el instrumento con sus cuarenta
+      ítems y su escala de respuesta</b>, la Unidad 1 y el glosario.</p>
+    <span class="arch">RutaBT_Manual_del_Alumno.docx</span></div></div>
+  <div class="paso"><div class="n">02</div><div>
+    <h4>Revisa el Libro de Datos del Caso</h4>
+    <p>Nueve pestañas con la organización, el problema, el marco normativo, la población, la cartera y las
+      restricciones. Cada una declara para qué sirve, y así la referencias sin volver a teclear cifras.</p>
+    <span class="arch">RutaBT_Datos_del_Caso_ALUMNO.xlsx</span></div></div>
+  <div class="paso"><div class="n">03</div><div>
+    <h4>Llena tu Ficha de Ingreso e instala Jamovi</h4>
+    <p>Horas semanales disponibles, condiciones técnicas y conocimientos previos.</p>
+    <span class="arch">RutaBT_Ficha_de_Ingreso.xlsx</span></div></div>
+  <div class="caja c-verde"><b>Qué llevas a la primera sesión</b>
+    <p>Dos preguntas del formulario heredado que te hayan resultado sospechosas, con la razón escrita.
+      No hace falta que la razón sea correcta: hace falta que esté escrita.</p></div>
+
+  <h2>Semana 1 · el primer reto, en dos partes</h2>
+  <p><b>El orden importa:</b> la Parte B se justifica con lo que encuentres en la Parte A. No al revés.</p>
+  <div class="paso"><div class="n">04</div><div>
+    <h4>Lee la Parte 6 de tu Manual</h4>
+    <p>La Unidad 1, con un apartado propio de esta ruta: cómo se lee una tabla de descriptivos.</p></div></div>
+  <div class="paso"><div class="n">05</div><div>
+    <h4>Parte A · diagnostica el formulario vigente</h4>
+    <p>Abre las 231 respuestas en Jamovi y vacía seis descriptivos por pregunta. Documenta qué preguntas
+      no distinguen entre clientes, cuáles tienen efecto techo y dónde se concentran los blancos.</p>
+    <span class="arch">RutaBT_Reto01_Base_del_Formulario_Heredado.xlsx</span></div></div>
+  <div class="paso"><div class="n">06</div><div>
+    <h4>Parte B · construye tu propio instrumento</h4>
+    <p>Con la evidencia en la mano: problema de medición, definición del constructo, dimensiones e indicadores,
+      trazabilidad, bitácora y cierre. Diez pestañas.</p>
+    <span class="arch">RutaBT_Reto01_Hoja_de_Trabajo.xlsx</span></div></div>
+  <div class="paso"><div class="n">07</div><div>
+    <h4>Responde el cuestionario y entrega</h4>
+    <p>Diez preguntas ancladas a los valores que tú obtuviste, mínimo 70 puntos. Se abre
+      <b>cuando ya terminaste tu Hoja de Trabajo</b>, no antes.</p>
+    <span class="arch">RutaBT_Reto01_Cuestionario.docx</span></div></div>
+  <div class="paso"><div class="n">08</div><div>
+    <h4>Al cerrar el plazo recibes el Solucionario</h4>
+    <p><b>Contiene las respuestas correctas del reto.</b> El caso está resuelto de antemano: si tu valor no
+      coincide, hay un error de procedimiento y el documento te dice dónde buscarlo.</p>
+    <span class="arch">RutaBT_Reto01_Solucionario.docx</span></div></div>
+
+  <div class="caja c-ambar"><b>La base llega sin depurar, y así debe usarse</b>
+    <p>Faltan 44 respuestas y no están repartidas por igual: 19 en P6, 11 en P3, 4 en P7, 3 en P1, 2 en P2, P5 y P8,
+      y solo 1 en P4. No rellenes esas celdas ni las sustituyas por el promedio: dónde se concentran los blancos
+      es parte del hallazgo. Si te sale el mismo número de respuestas en las ocho preguntas, algo hiciste mal.</p></div>
+
+  <div class="caja c-oro"><b>La trampa del modelo de partida</b>
+    <p>Si le pides a un modelo de lenguaje las dimensiones de la satisfacción del cliente, devolverá casi con
+      certeza las cinco del modelo clásico de calidad de servicio. Adoptarlas sin filtrarlas contra el contexto
+      es el error que este reto evalúa: ese modelo se propuso estudiando bancos y reparación de electrodomésticos,
+      con consumidores individuales. Tu respondente es un jefe de mantenimiento.</p></div>
+
+  <h2>Cómo se te califica</h2>
+  <table><thead><tr><th>Criterio</th><th class="cod" style="width:64px">Peso</th></tr></thead><tbody>
+    <tr><td>Diagnóstico del formulario vigente</td><td class="cod">25 %</td></tr>
+    <tr><td>Problema de medición y definición del constructo</td><td class="cod">25 %</td></tr>
+    <tr><td>Decisión del tipo de prueba y dimensiones</td><td class="cod">20 %</td></tr>
+    <tr><td>Indicadores y cadena descendente</td><td class="cod">20 %</td></tr>
+    <tr><td>Cuestionario y bitácora</td><td class="cod">10 %</td></tr>
+  </tbody></table>
+
+  <h2>Prueba el Tablero</h2>
+  <p>Trece criterios. Marca lo que hayas llenado y mira cómo cambia el estado.</p>
+  <div class="tablero" data-tablero="bt">
+    <div class="tablero-hd"><span>Estado de la entrega</span><b class="estado e-sin">SIN EMPEZAR</b></div>
+    <div class="lista"></div>
+    <div class="tablero-pie">El criterio de la bitácora no se conforma con que exista: exige al menos una
+      salida modificada o descartada. Aceptarlo todo no es supervisión.</div>
+  </div>
+</section>
+
+<!-- ============ RUTA B MÁXIMA ============ -->
+<section class="hoja" role="tabpanel" id="p-bm" aria-labelledby="t-bm" hidden>
+  <p class="lead">Trabajas sobre <b>el caso Cocina Fresca</b>, una cadena de restaurantes que capacita a su
+    personal en higiene de alimentos pero no sabe en qué falla cada empleado ni cada sucursal. Construyes un
+    examen de diagnóstico, y hay una diferencia de fondo: <b>tú no defines el dominio.</b></p>
+
+  <dl class="id">
+    <div><dt>Qué construyes</dt><dd>Un examen<small>Competencia en manejo higiénico de alimentos</small></dd></div>
+    <div><dt>De dónde salen los datos</dt><dd>300 × 54<small>Aplicación del examen de 40 reactivos</small></dd></div>
+    <div><dt>De dónde sale el dominio</dt><dd>NOM-251<small>Procedimiento HACCP simplificado</small></dd></div>
+    <div><dt>El instrumento</dt><dd>40 reactivos con su clave<small>Vienen en tu Manual. Cuatro no sobreviven a la depuración</small></dd></div>
+  </dl>
+
+  <div class="caja c-azul"><b>La diferencia con la ejecución típica</b>
+    <p>Quien construye una escala define su constructo desde la teoría y elige sus dimensiones.
+      Quien construye un examen <b>hereda</b> el contenido exigible de un documento aprobado, y lo que construye
+      son los indicadores. Los cuatro bloques del dominio vienen dados; descender de ellos a manifestaciones
+      observables y verificables es tu trabajo, y es el criterio que más pesa.</p></div>
+
+  <h2>Sesión 0 · la semana de preparación</h2>
+  <div class="paso"><div class="n">01</div><div>
+    <h4>Lee tu Manual del Alumno completo</h4>
+    <p>Un solo documento con el caso, los fundamentos, <b>el examen con sus cuarenta reactivos y su clave</b>,
+      la Unidad 1 y, al final, tu Manual del Instrumento: la plantilla que vas llenando reto a reto y que al
+      terminar el programa es el entregable que defiendes.</p>
+    <span class="arch">RutaBM_Manual_del_Alumno.docx</span></div></div>
+  <div class="paso"><div class="n">02</div><div>
+    <h4>Llena tu Ficha de Ingreso e instala Jamovi</h4>
+    <p>El primer reto no lo pide, pero instálalo ahora: los permisos tardan.</p>
+    <span class="arch">RutaBM_Ficha_de_Ingreso.xlsx</span></div></div>
+  <div class="caja c-verde"><b>Qué llevas a la primera sesión</b>
+    <p>Escrita, la respuesta a esta pregunta: ¿por qué este constructo debe medirse con un examen y no con una
+      escala de actitudes del tipo «¿con qué frecuencia te lavas las manos?»</p></div>
+
+  <h2>Semana 1 · el primer reto</h2>
+  <p>Es un reto <b>declarativo</b>: no hay cálculo ni software estadístico. Todo se responde por escrito.</p>
+  <div class="paso"><div class="n">03</div><div>
+    <h4>Lee la Parte 6 de tu Manual</h4>
+    <p>La Unidad 1, con un apartado propio de esta ruta: el nivel de medición del puntaje de un examen,
+      que es donde este caso se juega la mitad de sus errores.</p></div></div>
+  <div class="paso"><div class="n">04</div><div>
+    <h4>Define el constructo y declara el nivel de medición</h4>
+    <p>Definición conceptual y operacional, y después el nivel de medición del puntaje con su justificación.</p>
+    <span class="arch">RutaBM_Reto01_Instrucciones.docx</span></div></div>
+  <div class="paso"><div class="n">05</div><div>
+    <h4>Toma las dimensiones del dominio y construye los indicadores</h4>
+    <p>Escribe los cuatro bloques con su definición breve y <b>declara de qué documento proceden</b>, con versión
+      y apartado. Después: dos o tres indicadores por dimensión, verificables contra el estándar técnico.
+      Ocho pestañas.</p>
+    <span class="arch">RutaBM_Reto01_Hoja_de_Trabajo.xlsx</span></div></div>
+  <div class="paso"><div class="n">06</div><div>
+    <h4>Responde el cuestionario y entrega</h4>
+    <p>Diez preguntas de cuatro opciones sobre lo que tú escribiste, mínimo ocho aciertos.
+      Se abre cuando ya terminaste tu Hoja de Trabajo.</p>
+    <span class="arch">RutaBM_Reto01_Cuestionario.docx</span></div></div>
+  <div class="paso"><div class="n">07</div><div>
+    <h4>Al cerrar el plazo recibes el Solucionario</h4>
+    <p><b>Contiene las respuestas correctas del reto</b>, campo por campo, con los siete errores frecuentes.</p>
+    <span class="arch">RutaBM_Reto01_Solucionario.docx</span></div></div>
+
+  <div class="caja c-ambar"><b>La trampa del caso · el nivel de medición</b>
+    <p>Un examen de aciertos produce números que <i>parecen</i> de razón: hay un cero, se cuentan unidades y se
+      pueden sumar. No lo es, por dos motivos. El acierto por azar ronda el 25 % en reactivos de cuatro opciones,
+      así que el cero no equivale a ausencia de competencia. Y dos reactivos otorgan crédito parcial, así que las
+      unidades no son iguales entre sí. Es <b>intervalo en el mejor de los casos y, en rigor, ordinal</b>.
+      Declararlo bien aquí es lo que impide sostener, cuando llegue el momento de comparar sucursales, que una tiene «el doble de competencia» que otra.</p></div>
+
+  <div class="caja c-oro"><b>Recibes las calificaciones de los jueces, no sus índices</b>
+    <p>Tu base trae lo que los cinco expertos puntuaron sobre cada reactivo. La V de Aiken, su intervalo y la decisión sobre cada uno los produces tú, no vienen calculados. Lo mismo con la depuración: recibes los 40 reactivos originales, no los 36 depurados, porque depurarlos también es tu trabajo.</p></div>
+
+  <h2>Cómo se te califica</h2>
+  <table><thead><tr><th>Criterio</th><th class="cod" style="width:64px">Peso</th></tr></thead><tbody>
+    <tr><td>Definición del constructo</td><td class="cod">20 %</td></tr>
+    <tr><td>Nivel de medición</td><td class="cod">10 %</td></tr>
+    <tr><td>Cadena descendente</td><td class="cod">30 %</td></tr>
+    <tr><td>Verificación de errores frecuentes y trazabilidad</td><td class="cod">15 %</td></tr>
+    <tr><td>Decisión y justificación del tipo de prueba</td><td class="cod">25 %</td></tr>
+  </tbody></table>
+
+  <h2>Prueba el Tablero</h2>
+  <p>Trece criterios. Marca lo que hayas llenado y mira cómo cambia el estado.</p>
+  <div class="tablero" data-tablero="bm">
+    <div class="tablero-hd"><span>Estado de la entrega</span><b class="estado e-sin">SIN EMPEZAR</b></div>
+    <div class="lista"></div>
+    <div class="tablero-pie">Cuatro de los trece criterios se cumplen con un mínimo de caracteres.
+      Ninguna fórmula detecta una definición circular de 160 caracteres: eso lo pones tú.</div>
+  </div>
+</section>
+
+<!-- ============ LO COMÚN ============ -->
+<section class="hoja" role="tabpanel" id="p-co" aria-labelledby="t-co" hidden>
+  <p class="lead">Lo que no cambia entre rutas. Si entiendes cómo está armado un reto, entiendes todos los demás.</p>
+
+  <h2>Los archivos de cada reto</h2>
+  <p>Todos los retos se entregan con la misma estructura. Cada archivo se llama por lo que es.</p>
+  <table><thead><tr><th class="cod" style="width:23%">Archivo</th><th>Qué es</th><th style="width:29%">Cuándo lo abres</th></tr></thead><tbody>
+    <tr><td class="cod">Instrucciones</td><td>Qué hacer, por qué, y la rúbrica al final</td><td>Al abrir la clase</td></tr>
+    <tr><td class="cod">Hoja de Trabajo</td><td>El libro de Excel que entregas</td><td>Durante y después de la sesión</td></tr>
+    <tr><td class="cod">Base de datos</td><td>El insumo sobre el que trabajas · no todos los retos lo llevan</td><td>Con el reto</td></tr>
+    <tr><td class="cod">Cuestionario</td><td>Diez preguntas sobre lo que tú acabas de resolver</td><td>Al terminar tu Hoja de Trabajo</td></tr>
+    <tr><td class="cod">Solucionario<br><span class="gris">Guía de Resolución en A</span></td><td>Las respuestas correctas del reto <span class="gris">· en Ruta A, un ejemplo al nivel esperado, sin clave</span></td><td>Solo al cerrar el plazo</td></tr>
+  </tbody></table>
+
+  <h2>Las cuatro pestañas que lleva cada reto</h2>
+  <table><thead><tr><th>Pestaña</th><th>Qué recoge</th><th style="width:24%">Se califica</th></tr></thead><tbody>
+    <tr><td><b>Trazabilidad</b></td><td>Cada decisión con la fuente que la sostiene, con página</td><td>Sí</td></tr>
+    <tr><td><b>Bitácora</b></td><td>El texto íntegro que enviaste a la IA, la decisión que tomaste y las tres verificaciones del reto</td><td>Sí</td></tr>
+    <tr><td><b>Tablero</b></td><td>Verificación automática de completitud</td><td>No, pero condiciona la entrega</td></tr>
+    <tr><td><b>Cierre metacognitivo</b></td><td>Las mismas cuatro preguntas en todos los retos: emociones, análisis, reflexión y acción</td><td>No · se verifica que estén completas</td></tr>
+  </tbody></table>
+
+  <h2>Los colores de las celdas</h2>
+  <p>Significan lo mismo en todos los archivos del programa.</p>
+  <div class="leyenda">
+    <span class="celda l-crema">Crema · lo llenas tú</span>
+    <span class="celda l-auto">Gris azulado · se calcula solo</span>
+    <span class="celda l-verde">Verde · correcto</span>
+    <span class="celda l-ambar">Ámbar · revisar</span>
+    <span class="celda l-rojo">Rojo · corregir</span>
+  </div>
+  <p class="gris">No escribas en las celdas grises: si las sobrescribes dejan de funcionar. Y si escribes texto
+    donde el archivo espera un número, la hoja te lo impedirá con un aviso; si aún no sabes el dato, deja la
+    celda vacía.</p>
+
+  <h2>Cómo se lee una rúbrica</h2>
+  <table><thead><tr><th>Nivel</th><th class="cod" style="width:110px">Rango</th><th>Qué significa</th></tr></thead><tbody>
+    <tr><td><b>Insuficiente</b></td><td class="cod">0 – 5.9</td><td>El criterio no se cumple, o se cumple de forma que invalida el trabajo</td></tr>
+    <tr><td><b>Suficiente</b></td><td class="cod">6.0 – 7.9</td><td>Se cumple en lo esencial, con omisiones corregibles</td></tr>
+    <tr><td><b>Notable</b></td><td class="cod">8.0 – 8.9</td><td>Se cumple completo, tal como lo describe el criterio</td></tr>
+    <tr><td><b>Sobresaliente</b></td><td class="cod">9.0 – 10</td><td>Se cumple lo del Notable y además lo que añade el descriptor</td></tr>
+  </tbody></table>
+  <div class="caja c-azul"><b>El Sobresaliente siempre empieza por «Además»</b>
+    <p>No describe algo distinto del Notable: describe lo que se le suma. Si quieres saber qué separa un buen trabajo de uno excelente, lee esa columna antes de empezar el reto y no después de entregarlo.</p></div>
+
+  <h2>Por qué unas rutas tienen cuestionario y otras no</h2>
+  <table><thead><tr><th></th><th>Ruta A</th><th>Rutas B</th></tr></thead><tbody>
+    <tr><td>Respuesta correcta única</td><td>No existe</td><td>Existe: el caso está resuelto</td></tr>
+    <tr><td>Documento de cierre</td><td>Guía de Resolución, sin clave</td><td>Solucionario con las respuestas</td></tr>
+    <tr><td>Cuestionario autocalificable</td><td>No hay</td><td>Sí, anclado a lo que resolviste</td></tr>
+    <tr><td>Quién califica</td><td>Una persona, criterio por criterio</td><td>Lo objetivo se califica solo</td></tr>
+    <tr><td>Entrega</td><td class="cod">instrumentos@grupo-avance.com.mx</td><td>Según el diseño automatizado</td></tr>
+  </tbody></table>
+  <p>La automatización de las rutas B <b>libera el tiempo del docente para revisar a mano los proyectos de
+    Ruta A</b>, donde cada alumno construye un instrumento distinto y ninguna clave automática podría juzgarlo.</p>
+
+  <h2>La regla que gobierna el uso de la IA</h2>
+  <div class="caja c-oro"><b>Copiloto supervisado, nunca piloto automático</b>
+    <p>La inteligencia artificial sirve para generar borradores, organizar información, detectar errores y
+      comparar alternativas. No sirve para decidir. Atribuir una decisión metodológica al software o a la IA sitúa ese criterio en Insuficiente.</p>
+    <p style="margin-top:8px">Lo que más valor tiene en tu bitácora es documentar un caso en que
+      <b>contradijiste a la herramienta con razón metodológica</b>. Es la prueba concreta de que el criterio
+      es tuyo. Una bitácora donde todo se acepta no documenta supervisión: documenta su ausencia.</p></div>
+
+  <h2>Y la ruta no es definitiva desde el primer día</h2>
+  <p>Hay margen para cambiar de opinión antes de que el trabajo se comprometa. Muchos alumnos hacen la Ruta B
+    y aplican después el ciclo completo a su propio instrumento, con la ventaja de haberlo recorrido entero antes.
+    Consúltalo con la Academia.</p>
+</section>
+
+<footer>
+  Instituto en Educación y Formación Profesional Integral · Diplomado 020-26 · Diseño y Validación de
+  Instrumentos de Medición y Evaluación con IA y Automatización
+</footer>
+</div>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function abrir(t){
+    tabs.forEach(function(x){
+      var sel=x===t; x.setAttribute('aria-selected',sel);
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!sel;
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){abrir(t)});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(!d)return; e.preventDefault();
+      var n=tabs[(i+d+tabs.length)%tabs.length]; n.focus(); abrir(n);
+    });
+  });
+
+  var CRIT={
+    a:[['Vía declarada en el árbol de decisión',''],['Problema de medición completo',''],
+       ['Población declarada',''],['Árbol de decisión respondido',''],
+       ['Vía justificada y otra descartada',''],['Indicadores registrados',''],
+       ['Referencias verificadas',''],['Bitácora completa',''],['Cierre metacognitivo completo',''],
+       ['Definición conceptual con fuente','T'],['Delimitación y constructo vecino','T'],
+       ['Dimensiones con tres indicadores','T'],['Tres pruebas de coherencia','T'],
+       ['Documento fuente identificado','M'],['Delimitación del dominio','M'],
+       ['Bloques con tres indicadores','M'],['Tres pruebas de coherencia','M']],
+    bt:[['Las ocho preguntas tienen sus descriptivos vaciados',''],
+        ['Respuestas y perdidos suman 1848 · 231 por pregunta',''],
+        ['El número de respuestas varía entre preguntas',''],
+        ['Dimensiones cargadas',''],
+        ['Todas las dimensiones tienen definición operativa y fuente',''],
+        ['Indicadores registrados',''],['Todos los indicadores están completos',''],
+        ['Dimensión con menos indicadores',''],['Dimensión con más indicadores',''],
+        ['Trazabilidad documental registrada',''],
+        ['Bitácora con el texto íntegro y una decisión tomada',''],
+        ['Las tres verificaciones obligatorias respondidas',''],
+        ['Cierre metacognitivo completo','']],
+    bm:[['Definición conceptual capturada · mínimo 150 caracteres',''],
+        ['Definición operacional capturada · mínimo 150 caracteres',''],
+        ['Nivel de medición declarado y justificado · mínimo 150 caracteres',''],
+        ['Dimensiones con indicador, dentro del rango declarado',''],
+        ['Dimensiones con al menos dos indicadores',''],
+        ['Tipo de prueba declarado',''],
+        ['Justificación del tipo de prueba · mínimo 200 caracteres',''],
+        ['Trazabilidad: fuentes con la decisión que sustentan · mínimo 2',''],
+        ['Bitácora de IA: interacciones con decisión registrada · mínimo 1',''],
+        ['Verificaciones de supervisión de la IA respondidas · las 3',''],
+        ['Errores frecuentes revisados y documentados · los 7',''],
+        ['Cierre metacognitivo respondido · las 4 preguntas',''],
+        ['Documento del que procede el dominio, declarado','']]
+  };
+  document.querySelectorAll('.tablero').forEach(function(tb){
+    var k=tb.dataset.tablero, lista=tb.querySelector('.lista'), est=tb.querySelector('.estado');
+    CRIT[k].forEach(function(c){
+      var row=document.createElement('div'); row.className='crit';
+      var via=c[1]?' <span class="via">Vía '+c[1]+'</span>':'';
+      row.innerHTML='<label><input type="checkbox" data-via="'+c[1]+'"><span>'+c[0]+via+'</span></label>'+
+                    '<span class="marca m-no">Falta</span>';
+      lista.appendChild(row);
+    });
+    var cbs=[].slice.call(lista.querySelectorAll('input'));
+    function pintar(){
+      var via='';
+      var t=cbs.some(function(c){return c.checked&&c.dataset.via==='T'});
+      var m=cbs.some(function(c){return c.checked&&c.dataset.via==='M'});
+      if(t&&!m)via='T'; if(m&&!t)via='M';
+      var activos=cbs.filter(function(c){return !c.dataset.via || !via || c.dataset.via===via;});
+      cbs.forEach(function(c){
+        var row=c.closest('.crit'), mk=row.querySelector('.marca');
+        var aplica=!c.dataset.via||!via||c.dataset.via===via;
+        row.style.opacity=aplica?'1':'.38';
+        if(!aplica){mk.className='marca m-no';mk.textContent='No aplica';return}
+        mk.className='marca '+(c.checked?'m-si':'m-no');
+        mk.textContent=c.checked?'Completo':'Falta';
+      });
+      var n=activos.filter(function(c){return c.checked}).length, tot=activos.length;
+      var cls,txt;
+      if(n===0){cls='e-sin';txt='SIN EMPEZAR'}
+      else if(n===tot){cls='e-completa';txt='COMPLETA'}
+      else if(n>=tot-2){cls='e-incompleta';txt='INCOMPLETA'}
+      else{cls='e-proceso';txt='EN PROCESO'}
+      est.className='estado '+cls; est.textContent=txt+(n?'  '+n+'/'+tot:'');
+    }
+    cbs.forEach(function(c){c.addEventListener('change',function(){
+      if(c.checked&&c.dataset.via){
+        var otra=c.dataset.via==='T'?'M':'T';
+        cbs.forEach(function(x){if(x.dataset.via===otra)x.checked=false});
+      }
+      pintar();
+    })});
+    pintar();
+  });
+})();
+</script>
+</body>
+</html>
